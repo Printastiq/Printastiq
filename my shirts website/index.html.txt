@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Shirts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: system-ui, sans-serif; line-height: 1.6; 
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a8edea 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: white; padding: 4rem 1rem; text-align: center;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 1rem; }
+        
+        .hero {
+            text-align: center; padding: 4rem 2rem; 
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+            border-radius: 30px; margin: 2rem 0; box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .hero h1 { 
+            font-size: 3.5rem; 
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 1rem;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+        @keyframes textGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255,107,107,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,107,107,0.8)); }
+        }
+        .hero p { font-size: 1.4rem; color: #444; max-width: 700px; margin: 0 auto 2rem; }
+        
+        /* 8 SHIRTS GRID - SUPER COLORFUL */
+        .shirts-grid {
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem; margin: 4rem 0; padding: 2rem;
+            background: rgba(255,255,255,0.9); border-radius: 30px;
+        }
+        @media (max-width: 1200px) { .shirts-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .shirts-grid { grid-template-columns: 1fr; grid-template-rows: repeat(8, 1fr); } }
+        
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 25px; overflow: hidden; box-shadow: 
+                0 20px 40px rgba(0,0,0,0.1),
+                0 0 0 1px rgba(255,255,255,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; border: 2px solid transparent;
+        }
+        .card:hover { 
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                0 40px 80px rgba(0,0,0,0.2),
+                0 0 0 1px rgba(255,255,255,0.8);
+            border-color: rgba(255,107,107,0.5);
+        }
+        .card img { 
+            width: 100%; height: 240px; object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+        .card:hover img { transform: scale(1.1); }
+        
+        .card-content { 
+            padding: 1.8rem; text-align: center; 
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+        }
+        .card h3 { 
+            color: #333; font-size: 1.3rem; margin-bottom: 0.8rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .category { 
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white; padding: 0.4rem 1.2rem; border-radius: 25px;
+            font-size: 0.85rem; font-weight: bold; display: inline-block;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+        
+        /* PHONE NUMBERS SECTION - SUPER BRIGHT */
+        .phone-section {
+            background: linear-gradient(135deg, #ff9ff3, #54a0ff, #5f27cd);
+            color: white; padding: 4rem 2rem; border-radius: 30px;
+            margin: 4rem 0; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        .phone-numbers {
+            display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) { .phone-numbers { flex-direction: column; gap: 2rem; } }
+        
+        .phone-item {
+            background: rgba(255,255,255,0.25); 
+            backdrop-filter: blur(20px); 
+            padding: 2.5rem 3rem; border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease; min-width: 250px;
+        }
+        .phone-item:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-10px); border-color: rgba(255,255,255,0.6);
+        }
+        .phone-number { 
+            font-size: 2rem; font-weight: bold; 
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        .phone-label { font-size: 1.1rem; opacity: 0.95; }
+        
+        .contact {
+            background: rgba(255,255,255,0.95); padding: 4rem 2rem; 
+            border-radius: 30px; text-align: center; margin: 4rem 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.5);
+        }
+        .btn {
+            display: inline-block; 
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white; padding: 1.5rem 3.5rem; border-radius: 50px;
+            text-decoration: none; font-weight: bold; font-size: 1.2rem;
+            margin: 0 1.5rem 1rem; transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+        .btn:hover { 
+            transform: translateY(-5px); box-shadow: 0 20px 40px rgba(255,107,107,0.6);
+        }
+        .whatsapp { 
+            background: linear-gradient(135deg, #25D366, #128C7E) !important;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>👕 Premium Shirts</h1>
+            <p>Latest Designs | Superior Quality</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Our Collection</h1>
+            <p>Premium fabrics and modern designs for every occasion</p>
+        </section>
+
+        <!-- 8 SHIRTS GRID -->
+        <section class="shirts-grid">
+            <div class="card">
+                <img src="shirt1.jpg" alt="Design 1">
+                <div class="card-content">
+                    <span class="category">Formal</span>
+                    <h3>Slim Fit</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt2.jpg" alt="Design 2">
+                <div class="card-content">
+                    <span class="category">Casual</span>
+                    <h3>Printed</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt3.jpg" alt="Design 3">
+                <div class="card-content">
+                    <span class="category">Summer</span>
+                    <h3>Linen</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt4.jpg" alt="Design 4">
+                <div class="card-content">
+                    <span class="category">Party</span>
+                    <h3>Shine</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt5.jpg" alt="Design 5">
+                <div class="card-content">
+                    <span class="category">Office</span>
+                    <h3>Structured</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt6.jpg" alt="Design 6">
+                <div class="card-content">
+                    <span class="category">Weekend</span>
+                    <h3>Comfort</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt7.jpg" alt="Design 7">
+                <div class="card-content">
+                    <span class="category">Travel</span>
+                    <h3>Packable</h3>
+                </div>
+            </div>
+            <div class="card">
+                <img src="shirt8.jpg" alt="Design 8">
+                <div class="card-content">
+                    <span class="category">Premium</span>
+                    <h3>Luxury</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHONE NUMBERS SECTION -->
+        <section class="phone-section">
+            <h2>📞 Contact Us</h2>
+            <div class="phone-numbers">
+                <div class="phone-item">
+                    <div class="phone-number">+92 337 8293557</div>
+                    <div class="phone-label">Tap to Call</div>
+                    <a href="tel:+923378293557" style="color: white; text-decoration: none;"></a>
+                </div>
+                <div class="phone-item">
+                    <div class="phone-number">+92 311 3292868</div>
+                    <div class="phone-label">Tap to Call</div>
+                    <a href="tel:+923113292868" style="color: white; text-decoration: none;"></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2>Get In Touch</h2>
+            <p>Ready for custom orders or quality check?</p>
+            <a href="https://wa.me/923378293557?text=Hi!%20Interested%20in%20your%20designs" class="btn whatsapp" target="_blank">
+                💬 WhatsApp 1
+            </a>
+            <a href="https://wa.me/923113292868?text=Hi!%20Interested%20in%20your%20designs" class="btn whatsapp" target="_blank">
+                💬 WhatsApp 2
+            </a>
+        </section>
+    </div>
+</body>
+</html>
